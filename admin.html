@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en-PK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B5E20">
+  <title>HERBGAIN Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #1B5E20;
+      --deep: #0E3B16;
+      --gold: #D4AF37;
+      --gold-soft: #FFE08A;
+      --white: #FFFFFF;
+      --cream: #FFFDF4;
+      --mint: #F0FDF4;
+      --ink: #142316;
+      --muted: #647067;
+      --danger: #B42318;
+      --line: rgba(27, 94, 32, .15);
+      --glass: rgba(255,255,255,.80);
+      --shadow: 0 22px 60px rgba(11,54,18,.16), inset 0 1px 0 rgba(255,255,255,.75);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(212,175,55,.18), transparent 28rem),
+        radial-gradient(circle at top right, rgba(27,94,32,.14), transparent 26rem),
+        linear-gradient(180deg, var(--cream), #F8FFF8 48%, #fff);
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    button, input, textarea, select { font: inherit; }
+    .container { width: min(1220px, calc(100% - 28px)); margin: 0 auto; }
+    .topbar {
+      background: linear-gradient(90deg, var(--deep), var(--green));
+      color: var(--white);
+      padding: 10px 14px;
+      text-align: center;
+      font-weight: 950;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.84);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-weight: 1000;
+      font-size: 1.28rem;
+      text-decoration: none;
+    }
+    .brand span:first-child {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      color: var(--deep);
+      box-shadow: 0 14px 28px rgba(212,175,55,.28);
+    }
+    h1, h2, h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--deep);
+      margin: 0;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    h1 { font-size: clamp(2.3rem, 5vw, 4.8rem); }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+    h3 { font-size: 1.55rem; }
+    p { color: var(--muted); line-height: 1.65; }
+    .hero { padding: 44px 0 22px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(27,94,32,.15);
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(240,253,244,.82);
+      color: var(--deep);
+      font-weight: 900;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      min-height: 46px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 950;
+      transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px) scale(1.035); }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, var(--green), #2E7D32); box-shadow: 0 16px 34px rgba(27,94,32,.25); }
+    .btn-gold { color: #171400; background: linear-gradient(135deg, var(--gold), var(--gold-soft)); box-shadow: 0 16px 34px rgba(212,175,55,.28); }
+    .btn-light { color: var(--green); background: rgba(255,255,255,.82); border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(27,94,32,.08); }
+    .btn-danger { color: #fff; background: linear-gradient(135deg, #B42318, #D92D20); }
+    .btn:disabled { opacity: .62; cursor: not-allowed; transform: none; }
+    .card {
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      padding: 24px;
+    }
+    .login-wrap { max-width: 520px; margin: 34px auto 80px; }
+    .notice {
+      border: 1px solid rgba(212,175,55,.55);
+      background: rgba(255,249,220,.88);
+      color: #5C4400;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+    .error { color: var(--danger); font-weight: 900; }
+    .success { color: var(--green); font-weight: 900; }
+    .hidden { display: none !important; }
+    form { display: grid; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-weight: 900; color: var(--deep); }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(27,94,32,.18);
+      background: rgba(255,255,255,.92);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 13px 14px;
+      outline: none;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,175,55,.16); }
+    textarea { min-height: 116px; resize: vertical; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .dashboard { padding: 20px 0 70px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 22px; }
+    .tab { border: 1px solid var(--line); background: rgba(255,255,255,.72); color: var(--deep); }
+    .tab.active { background: linear-gradient(135deg, var(--green), #2E7D32); color: #fff; border-color: transparent; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 18px; align-items: start; }
+    .list { display: grid; gap: 12px; }
+    .product-row, .review-row {
+      border: 1px solid rgba(27,94,32,.13);
+      background: rgba(255,255,255,.72);
+      border-radius: 20px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+    .thumb {
+      width: 92px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 15px;
+      background: var(--mint);
+      border: 1px solid rgba(27,94,32,.10);
+    }
+    .row-title { font-weight: 1000; color: var(--deep); }
+    .row-meta { color: var(--muted); font-weight: 750; font-size: .92rem; line-height: 1.5; }
+    .badge {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(240,253,244,.88);
+      color: var(--deep);
+      border: 1px solid rgba(27,94,32,.13);
+      font-weight: 900;
+      font-size: .82rem;
+    }
+    .badge.gold { background: rgba(255,224,138,.45); border-color: rgba(212,175,55,.40); color: #5C4400; }
+    .checkbox-row { display: flex; align-items: center; gap: 10px; font-weight: 900; color: var(--deep); }
+    .checkbox-row input { width: auto; }
+    .copy-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .review-row { grid-template-columns: 1fr auto; }
+    .star { color: var(--gold); font-weight: 1000; }
+    .small { font-size: .9rem; color: var(--muted); margin: 0; }
+    @media (max-width: 960px) {
+      .hero-grid, .panel-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .product-row { grid-template-columns: 78px 1fr; }
+      .product-row .actions { grid-column: 1 / -1; }
+      .review-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .card { padding: 18px; }
+      .actions .btn, .hero-grid .btn { width: 100%; }
+      .copy-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">HERBGAIN Admin Panel | Manage Texts, Pictures, Products, Prices & Reviews</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><span>🌿</span><span>HERBGAIN</span></a>
+      <div class="actions">
+        <a class="btn btn-light" href="index.html" target="_blank" rel="noopener">View Website</a>
+        <button id="logoutBtn" class="btn btn-danger hidden" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">🔐 Secure Password Login</span>
+          <h1>Database Admin Panel</h1>
+          <p>Update HERBGAIN website text, WhatsApp number, pictures, products, package prices, and submitted reviews from one premium dashboard.</p>
+        </div>
+        <button id="seedTopBtn" class="btn btn-gold hidden" type="button">Seed HERBGAIN Defaults</button>
+      </div>
+    </section>
+
+    <section id="loginSection" class="container login-wrap">
+      <div class="card">
+        <h2>Admin Login</h2>
+        <p class="small">Login URL: <strong>admin.html</strong> | Admin email: <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="93f2f7fefafdd3fbf6e1f1f4f2fafdbde3f8">[email&#160;protected]</a></strong></p>
+        <div id="configNotice" class="notice hidden">Standalone mode enabled. No external database setup is required. For real public reviews, run the included Node server.</div>
+        <form id="loginForm">
+          <div class="field">
+            <label for="adminEmail">Email</label>
+            <input id="adminEmail" type="email" autocomplete="username" value="admin@herbgain.pk" required>
+          </div>
+          <div class="field">
+            <label for="adminPassword">Password</label>
+            <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Admin password" required>
+          </div>
+          <button id="loginBtn" class="btn btn-primary" type="submit">Login to Admin Panel</button>
+          <p id="loginStatus" role="status" aria-live="polite"></p>
+        </form>
+        <p class="small"><strong>Important:</strong> Default password is provided to the owner. For live server deployment, change HERBGAIN_ADMIN_PASSWORD in your hosting environment.</p>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <div class="container">
+        <div class="card">
+          <div class="actions" style="justify-content: space-between;">
+            <div>
+              <span class="pill">Logged in: <span id="currentUser">admin</span></span>
+              <p class="small">Changes save to the website database in server mode. In static mode, changes save in this browser only.</p>
+            </div>
+            <button id="seedBtn" class="btn btn-gold" type="button">Seed / Reset HERBGAIN Defaults</button>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Admin sections">
+          <button class="btn tab active" data-tab="contentPanel" type="button">Website Texts</button>
+          <button class="btn tab" data-tab="productsPanel" type="button">Products & Prices</button>
+          <button class="btn tab" data-tab="mediaPanel" type="button">Pictures</button>
+          <button class="btn tab" data-tab="reviewsPanel" type="button">Reviews</button>
+        </div>
+
+        <section id="contentPanel" class="panel active">
+          <div class="card">
+            <h2>Manage Website Texts</h2>
+            <p>Update headline, banner, WhatsApp number/message, and footer disclaimer.</p>
+            <form id="siteForm">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="logo">Logo / Brand Text</label>
+                  <input id="logo" name="logo" required>
+                </div>
+                <div class="field">
+                  <label for="whatsappNumber">WhatsApp Number</label>
+                  <input id="whatsappNumber" name="whatsappNumber" placeholder="923001234567" required>
+                </div>
+                <div class="field full">
+                  <label for="heroBanner">Hero Banner</label>
+                  <input id="heroBanner" name="heroBanner" required>
+                </div>
+                <div class="field full">
+                  <label for="heroHeading">Hero Heading</label>
+                  <input id="heroHeading" name="heroHeading" required>
+                </div>
+                <div class="field full">
+                  <label for="heroDescription">Hero Description</label>
+                  <textarea id="heroDescription" name="heroDescription" required></textarea>
+                </div>
+                <div class="field full">
+                  <label for="whatsappMessage">Default WhatsApp Message</label>
+                  <textarea id="whatsappMessage" name="whatsappMessage" required></textarea>
+                </div>
+                <div class="field full">
+                  <label for="footerText">Footer Disclaimer Text</label>
+                  <textarea id="footerText" name="footerText" required></textarea>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary" type="submit">Save Website Texts</button>
+                <p id="siteStatus" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="productsPanel" class="panel">
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Add / Update Product</h2>
+              <p>Manage HERBGAIN product names, pictures, products, and price's from here.</p>
+              <form id="productForm">
+                <input id="productId" type="hidden">
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="productTitle">Product Title</label>
+                    <input id="productTitle" required placeholder="Makamal Course">
+                  </div>
+                  <div class="field">
+                    <label for="productDuration">Package Detail</label>
+                    <input id="productDuration" required placeholder="2 Bottles">
+                  </div>
+                  <div class="field">
+                    <label for="productPrice">Price PKR</label>
+                    <input id="productPrice" type="number" min="0" step="1" required placeholder="5500">
+                  </div>
+                  <div class="field">
+                    <label for="productSort">Sort Order</label>
+                    <input id="productSort" type="number" min="1" step="1" required placeholder="2">
+                  </div>
+                  <div class="field full">
+                    <label for="productImage">Image URL</label>
+                    <input id="productImage" placeholder="Paste uploaded image URL or external URL">
+                  </div>
+                  <div class="field full">
+                    <label for="productUpload">Upload Product Picture</label>
+                    <input id="productUpload" type="file" accept="image/*">
+                    <p class="small">Optional: choose a picture and it will save to website media storage, then save into Image URL.</p>
+                  </div>
+                  <div class="field full">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" required></textarea>
+                  </div>
+                </div>
+                <label class="checkbox-row"><input id="productBestValue" type="checkbox"> Mark as BEST VALUE ribbon</label>
+                <label class="checkbox-row"><input id="productFeatured" type="checkbox" checked> Show on website</label>
+                <div class="actions">
+                  <button class="btn btn-primary" type="submit">Save Product</button>
+                  <button id="resetProductBtn" class="btn btn-light" type="button">Clear Form</button>
+                </div>
+                <p id="productStatus" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Current Products</h2>
+              <p>These packages load on the public website. Makamal Course is 15% bigger when BEST VALUE is enabled.</p>
+              <div id="productsList" class="list"><p class="small">Loading products...</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="mediaPanel" class="panel">
+          <div class="card">
+            <h2>Picture Uploader</h2>
+            <p>Upload product or website pictures, copy the URL, and paste it in Product Image URL or content fields.</p>
+            <form id="mediaForm">
+              <div class="grid-3">
+                <div class="field">
+                  <label for="mediaFolder">Folder</label>
+                  <select id="mediaFolder">
+                    <option value="product-images">Product Images</option>
+                    <option value="site-images">Website Images</option>
+                    <option value="review-photos">Review Photos</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="mediaFile">Choose Picture</label>
+                  <input id="mediaFile" type="file" accept="image/*" required>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Upload Picture</button>
+              <p id="mediaStatus" role="status" aria-live="polite"></p>
+              <div id="mediaResult" class="copy-box hidden">
+                <input id="mediaUrl" readonly aria-label="Uploaded image URL">
+                <button id="copyMediaUrl" class="btn btn-gold" type="button">Copy URL</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="reviewsPanel" class="panel">
+          <div class="card">
+            <h2>Submitted Reviews</h2>
+            <p>Newest reviews appear first. You can delete spam or unwanted entries.</p>
+            <div id="reviewsList" class="list"><p class="small">Loading reviews...</p></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    (() => {
+      const ADMIN_EMAIL = "admin@herbgain.pk";
+      const DEFAULT_ADMIN_PASSWORD = "HERBGAIN786";
+      const STORAGE_KEY = "HERBGAIN_LOCAL_DB_V2";
+      const SESSION_KEY = "HERBGAIN_ADMIN_SESSION";
+
+      const DEFAULT_SITE = {
+        logo: "HERBGAIN",
+        heroBanner: "🌿 100% Organic Homeopathic Weight Gain Supplement",
+        heroHeading: "Premium Weight Gain Support",
+        heroDescription: "HERBGAIN is crafted for people who want a premium organic homeopathic supplement with clean presentation, easy ordering, free delivery, and cash on delivery anywhere in Pakistan.",
+        whatsappNumber: "923001234567",
+        whatsappMessage: "Assalam o Alaikum, main HERBGAIN order karna chahta/chahti hoon. Please details share kar dein. COD Pakistan.",
+        footerText: "Disclaimer: HERBGAIN is a wellness supplement. It is not intended to diagnose, treat, cure, or prevent disease. Results can vary from person to person. Consult a qualified healthcare professional if you are pregnant, nursing, under medical treatment, or have a medical condition."
+      };
+
+      const productSvg = (title = "HERBGAIN") => {
+        const safeTitle = String(title).replace(/[<>&]/g, "").slice(0, 32);
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420">
+            <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1B5E20"/><stop offset="1" stop-color="#0E3B16"/></linearGradient><linearGradient id="gold" x1="0" x2="1"><stop stop-color="#D4AF37"/><stop offset="1" stop-color="#FFE08A"/></linearGradient></defs>
+            <rect width="520" height="420" rx="42" fill="#F0FDF4"/><circle cx="405" cy="80" r="118" fill="#D4AF37" opacity=".20"/><circle cx="110" cy="330" r="132" fill="#1B5E20" opacity=".12"/>
+            <rect x="190" y="58" width="140" height="260" rx="32" fill="#fff"/><rect x="214" y="26" width="92" height="54" rx="14" fill="url(#g)"/><rect x="226" y="10" width="68" height="24" rx="8" fill="#222"/><rect x="206" y="136" width="108" height="104" rx="22" fill="url(#g)"/>
+            <text x="260" y="172" text-anchor="middle" font-family="Georgia" font-size="24" font-weight="700" fill="#fff">HERB</text><text x="260" y="202" text-anchor="middle" font-family="Georgia" font-size="24" font-weight="700" fill="#D4AF37">GAIN</text><text x="260" y="226" text-anchor="middle" font-family="Arial" font-size="10" font-weight="700" fill="#FFF6C8">ORGANIC SUPPORT</text>
+            <circle cx="316" cy="282" r="34" fill="url(#gold)"/><text x="316" y="279" text-anchor="middle" font-family="Arial" font-size="9" font-weight="900" fill="#171400">COD</text><text x="316" y="292" text-anchor="middle" font-family="Arial" font-size="9" font-weight="900" fill="#171400">PK</text>
+            <text x="260" y="374" text-anchor="middle" font-family="Arial" font-size="22" font-weight="900" fill="#0E3B16">${safeTitle}</text>
+          </svg>`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      };
+
+      const DEFAULT_PRODUCTS = [
+        {
+          id: "starter-course",
+          title: "Starter Course",
+          duration: "1 Bottle",
+          price: 2950,
+          description: "A simple starting package for customers who want to begin their HERBGAIN routine with free delivery and COD Pakistan.",
+          image: productSvg("Starter Course"),
+          bestValue: false,
+          featured: true,
+          sort: 1
+        },
+        {
+          id: "makamal-course",
+          title: "Makamal Course",
+          duration: "2 Bottles",
+          price: 5500,
+          description: "The premium value option for a more complete HERBGAIN routine. Highlighted as the recommended package for serious buyers.",
+          image: productSvg("Makamal Course"),
+          bestValue: true,
+          featured: true,
+          sort: 2
+        },
+        {
+          id: "vip-transformation-course",
+          title: "VIP Transformation Course",
+          duration: "3 Bottles",
+          price: 7950,
+          description: "A VIP package for customers who prefer a longer routine with premium packing, free delivery, and easy cash on delivery.",
+          image: productSvg("VIP Course"),
+          bestValue: false,
+          featured: true,
+          sort: 3
+        }
+      ];
+
+      const state = {
+        apiMode: location.protocol !== "file:",
+        password: "",
+        products: [],
+        reviews: []
+      };
+
+      const $ = (selector) => document.querySelector(selector);
+      const escapeHTML = (value = "") => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      const formatPKR = (amount) => new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR", maximumFractionDigits: 0 }).format(Number(amount || 0));
+      const setStatus = (selector, message, type = "success") => { const el = $(selector); if (el) { el.textContent = message; el.className = type; } };
+      const slugify = (text) => String(text || "product").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || `product-${Date.now()}`;
+
+      const defaultDb = () => ({
+        site: { ...DEFAULT_SITE },
+        products: DEFAULT_PRODUCTS.map((item) => ({ ...item })),
+        reviews: []
+      });
+
+      const getLocalDb = () => {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          return {
+            site: { ...DEFAULT_SITE, ...(saved.site || {}) },
+            products: Array.isArray(saved.products) && saved.products.length ? saved.products : DEFAULT_PRODUCTS.map((item) => ({ ...item })),
+            reviews: Array.isArray(saved.reviews) ? saved.reviews : []
+          };
+        } catch (error) {
+          return defaultDb();
+        }
+      };
+
+      const saveLocalDb = (db) => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      };
+
+      const apiRequest = async (path, options = {}, admin = false) => {
+        if (!state.apiMode) {
+          const error = new Error("API mode disabled");
+          error.status = 0;
+          throw error;
+        }
+        let response;
+        try {
+          response = await fetch(path, {
+            ...options,
+            headers: {
+              "Content-Type": "application/json",
+              ...(admin ? { "x-admin-password": state.password } : {}),
+              ...(options.headers || {})
+            }
+          });
+        } catch (networkError) {
+          networkError.status = 0;
+          throw networkError;
+        }
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          const error = new Error("API not available");
+          error.status = 0;
+          throw error;
+        }
+        const data = await response.json();
+        if (!response.ok) {
+          const error = new Error((data && data.error) || "Request failed");
+          error.status = response.status;
+          throw error;
+        }
+        return data;
+      };
+
+      const fileToDataUrl = (file, maxMb = 5) => new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+        if (!file.type.startsWith("image/")) return reject(new Error("Only image files are allowed."));
+        if (file.size > maxMb * 1024 * 1024) return reject(new Error(`Image must be under ${maxMb}MB.`));
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Could not read image."));
+        reader.readAsDataURL(file);
+      });
+
+      const uploadImage = async (file, folder) => {
+        if (!file) return "";
+        const dataUrl = await fileToDataUrl(file, 5);
+        if (state.apiMode) {
+          try {
+            const uploaded = await apiRequest("/api/admin/upload", {
+              method: "POST",
+              body: JSON.stringify({ folder, fileName: file.name, dataUrl })
+            }, true);
+            return uploaded.url;
+          } catch (error) {
+            if (error.status === 401 || error.status === 403) throw error;
+          }
+        }
+        return dataUrl;
+      };
+
+      const fillSiteForm = (site = DEFAULT_SITE) => {
+        Object.entries({ ...DEFAULT_SITE, ...site }).forEach(([key, value]) => {
+          const field = document.getElementById(key);
+          if (field) field.value = value || "";
+        });
+      };
+
+      const collectSiteForm = () => ({
+        logo: $("#logo").value.trim(),
+        heroBanner: $("#heroBanner").value.trim(),
+        heroHeading: $("#heroHeading").value.trim(),
+        heroDescription: $("#heroDescription").value.trim(),
+        whatsappNumber: $("#whatsappNumber").value.replace(/\D/g, ""),
+        whatsappMessage: $("#whatsappMessage").value.trim(),
+        footerText: $("#footerText").value.trim(),
+        updatedAt: new Date().toISOString()
+      });
+
+      const bindTabs = () => {
+        document.querySelectorAll(".tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            document.querySelectorAll(".tab").forEach((btn) => btn.classList.remove("active"));
+            document.querySelectorAll(".panel").forEach((panel) => panel.classList.remove("active"));
+            tab.classList.add("active");
+            document.getElementById(tab.dataset.tab).classList.add("active");
+          });
+        });
+      };
+
+      const resetProductForm = () => {
+        $("#productId").value = "";
+        $("#productForm").reset();
+        $("#productFeatured").checked = true;
+        $("#productStatus").textContent = "";
+      };
+
+      const fillProductForm = (product) => {
+        if (!product) return;
+        $("#productId").value = product.id || "";
+        $("#productTitle").value = product.title || "";
+        $("#productDuration").value = product.duration || "";
+        $("#productPrice").value = product.price || 0;
+        $("#productSort").value = product.sort || 1;
+        $("#productImage").value = product.image || "";
+        $("#productDescription").value = product.description || "";
+        $("#productBestValue").checked = Boolean(product.bestValue);
+        $("#productFeatured").checked = product.featured !== false;
+        document.querySelector('[data-tab="productsPanel"]').click();
+        window.scrollTo({ top: $("#productsPanel").offsetTop - 90, behavior: "smooth" });
+      };
+
+      const renderProducts = (products) => {
+        state.products = [...products].sort((a, b) => Number(a.sort || 0) - Number(b.sort || 0));
+        if (!state.products.length) {
+          $("#productsList").innerHTML = '<p class="small">No products yet. Click Seed HERBGAIN Defaults or add a product.</p>';
+          return;
+        }
+        $("#productsList").innerHTML = state.products.map((product) => `
+          <article class="product-row">
+            <img class="thumb" src="${escapeHTML(product.image || productSvg(product.title))}" alt="${escapeHTML(product.title)}" loading="lazy">
+            <div>
+              <div class="row-title">${escapeHTML(product.title)} ${product.bestValue ? '<span class="badge gold">BEST VALUE</span>' : ''}</div>
+              <div class="row-meta">${escapeHTML(product.duration || "")} | ${formatPKR(product.price)} | Sort ${Number(product.sort || 0)} | ${product.featured === false ? "Hidden" : "Visible"}</div>
+              <div class="row-meta">${escapeHTML(product.description || "")}</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-light" data-edit="${escapeHTML(product.id)}" type="button">Edit</button>
+              <button class="btn btn-danger" data-delete="${escapeHTML(product.id)}" type="button">Delete</button>
+            </div>
+          </article>
+        `).join("");
+
+        document.querySelectorAll("[data-edit]").forEach((button) => {
+          button.addEventListener("click", () => fillProductForm(state.products.find((item) => item.id === button.dataset.edit)));
+        });
+        document.querySelectorAll("[data-delete]").forEach((button) => {
+          button.addEventListener("click", async () => {
+            const product = state.products.find((item) => item.id === button.dataset.delete);
+            if (!confirm(`Delete ${product?.title || "this product"}?`)) return;
+            try {
+              if (state.apiMode) {
+                await apiRequest(`/api/products/${encodeURIComponent(button.dataset.delete)}`, { method: "DELETE" }, true);
+                await loadAll();
+              } else {
+                const db = getLocalDb();
+                db.products = db.products.filter((item) => item.id !== button.dataset.delete);
+                saveLocalDb(db);
+                renderProducts(db.products);
+              }
+            } catch (error) {
+              alert(error.message || "Could not delete product.");
+            }
+          });
+        });
+      };
+
+      const renderReviews = (reviews) => {
+        state.reviews = [...reviews].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        if (!state.reviews.length) {
+          $("#reviewsList").innerHTML = '<p class="small">No reviews submitted yet.</p>';
+          return;
+        }
+        $("#reviewsList").innerHTML = state.reviews.map((review) => {
+          const rating = Math.max(0, Math.min(5, Number(review.rating || 0)));
+          return `
+            <article class="review-row">
+              <div>
+                <div class="row-title">${escapeHTML(review.name)} <span class="star">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</span></div>
+                <div class="row-meta">${escapeHTML(review.city)} | ${review.createdAt ? new Date(review.createdAt).toLocaleDateString("en-PK") : "Date pending"}</div>
+                <p class="small">${escapeHTML(review.review || "")}</p>
+                ${review.photoUrl ? `<a class="badge" href="${escapeHTML(review.photoUrl)}" target="_blank" rel="noopener">Open Photo</a>` : ""}
+              </div>
+              <button class="btn btn-danger" data-review-delete="${escapeHTML(review.id)}" type="button">Delete</button>
+            </article>`;
+        }).join("");
+
+        document.querySelectorAll("[data-review-delete]").forEach((button) => {
+          button.addEventListener("click", async () => {
+            if (!confirm("Delete this review?")) return;
+            try {
+              if (state.apiMode) {
+                await apiRequest(`/api/reviews/${encodeURIComponent(button.dataset.reviewDelete)}`, { method: "DELETE" }, true);
+                await loadAll();
+              } else {
+                const db = getLocalDb();
+                db.reviews = db.reviews.filter((item) => item.id !== button.dataset.reviewDelete);
+                saveLocalDb(db);
+                renderReviews(db.reviews);
+              }
+            } catch (error) {
+              alert(error.message || "Could not delete review.");
+            }
+          });
+        });
+      };
+
+      const loadAll = async () => {
+        if (state.apiMode) {
+          try {
+            const [site, products, reviews] = await Promise.all([
+              apiRequest("/api/site"),
+              apiRequest("/api/products"),
+              apiRequest("/api/reviews")
+            ]);
+            fillSiteForm(site);
+            renderProducts(products || []);
+            renderReviews(reviews || []);
+            return;
+          } catch (error) {
+            state.apiMode = false;
+          }
+        }
+        const db = getLocalDb();
+        fillSiteForm(db.site);
+        renderProducts(db.products);
+        renderReviews(db.reviews);
+      };
+
+      const seedDefaults = async () => {
+        if (!confirm("Seed/reset HERBGAIN default website text and products?")) return;
+        try {
+          if (state.apiMode) {
+            await apiRequest("/api/admin/seed", { method: "POST", body: JSON.stringify({}) }, true);
+            await loadAll();
+          } else {
+            saveLocalDb(defaultDb());
+            await loadAll();
+          }
+          alert("HERBGAIN default content saved.");
+        } catch (error) {
+          alert(error.message || "Could not seed default content.");
+        }
+      };
+
+      const showDashboard = (email) => {
+        $("#loginSection").classList.add("hidden");
+        $("#dashboard").classList.remove("hidden");
+        $("#logoutBtn").classList.remove("hidden");
+        $("#seedTopBtn").classList.remove("hidden");
+        $("#currentUser").textContent = `${email} (${state.apiMode ? "Server DB" : "Local Mode"})`;
+        $("#configNotice").classList.add("hidden");
+      };
+
+      const showLogin = () => {
+        $("#loginSection").classList.remove("hidden");
+        $("#dashboard").classList.add("hidden");
+        $("#logoutBtn").classList.add("hidden");
+        $("#seedTopBtn").classList.add("hidden");
+      };
+
+      const bindForms = () => {
+        $("#loginForm").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const email = $("#adminEmail").value.trim() || ADMIN_EMAIL;
+          const password = $("#adminPassword").value;
+          state.password = password;
+          setStatus("#loginStatus", "Logging in...");
+
+          if (state.apiMode) {
+            try {
+              await apiRequest("/api/admin/login", { method: "POST", body: JSON.stringify({ email, password }) });
+              sessionStorage.setItem(SESSION_KEY, JSON.stringify({ email, password, apiMode: true }));
+              showDashboard(email);
+              await loadAll();
+              setStatus("#loginStatus", "");
+              return;
+            } catch (error) {
+              if (error.status === 401 || error.status === 403) {
+                setStatus("#loginStatus", error.message || "Wrong password.", "error");
+                return;
+              }
+              state.apiMode = false;
+            }
+          }
+
+          if (password === DEFAULT_ADMIN_PASSWORD) {
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify({ email, password, apiMode: false }));
+            showDashboard(email);
+            await loadAll();
+            setStatus("#loginStatus", "");
+          } else {
+            setStatus("#loginStatus", "Wrong password. Please enter the admin password.", "error");
+          }
+        });
+
+        $("#logoutBtn").addEventListener("click", () => {
+          sessionStorage.removeItem(SESSION_KEY);
+          state.password = "";
+          showLogin();
+        });
+
+        $("#siteForm").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          try {
+            const site = collectSiteForm();
+            if (state.apiMode) {
+              await apiRequest("/api/site", { method: "PUT", body: JSON.stringify(site) }, true);
+            } else {
+              const db = getLocalDb();
+              db.site = site;
+              saveLocalDb(db);
+            }
+            setStatus("#siteStatus", "Website texts saved successfully.");
+          } catch (error) {
+            setStatus("#siteStatus", error.message || "Could not save website texts.", "error");
+          }
+        });
+
+        $("#productForm").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          try {
+            const uploadFile = $("#productUpload").files[0];
+            let image = $("#productImage").value.trim();
+            if (uploadFile) image = await uploadImage(uploadFile, "product-images");
+            const title = $("#productTitle").value.trim();
+            const id = $("#productId").value || slugify(title);
+            const product = {
+              id,
+              title,
+              duration: $("#productDuration").value.trim(),
+              price: Number($("#productPrice").value || 0),
+              sort: Number($("#productSort").value || 1),
+              image: image || productSvg(title),
+              description: $("#productDescription").value.trim(),
+              bestValue: $("#productBestValue").checked,
+              featured: $("#productFeatured").checked,
+              updatedAt: new Date().toISOString()
+            };
+
+            if (state.apiMode) {
+              await apiRequest(`/api/products/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(product) }, true);
+            } else {
+              const db = getLocalDb();
+              const index = db.products.findIndex((item) => item.id === id);
+              if (index >= 0) db.products[index] = product;
+              else db.products.push(product);
+              saveLocalDb(db);
+            }
+            setStatus("#productStatus", "Product saved successfully.");
+            resetProductForm();
+            await loadAll();
+          } catch (error) {
+            setStatus("#productStatus", error.message || "Could not save product.", "error");
+          }
+        });
+
+        $("#resetProductBtn").addEventListener("click", resetProductForm);
+        $("#seedBtn").addEventListener("click", seedDefaults);
+        $("#seedTopBtn").addEventListener("click", seedDefaults);
+
+        $("#mediaForm").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          try {
+            setStatus("#mediaStatus", "Uploading picture...");
+            const url = await uploadImage($("#mediaFile").files[0], $("#mediaFolder").value);
+            $("#mediaUrl").value = url;
+            $("#mediaResult").classList.remove("hidden");
+            setStatus("#mediaStatus", "Picture uploaded. Copy URL and paste it where needed.");
+          } catch (error) {
+            setStatus("#mediaStatus", error.message || "Could not upload picture.", "error");
+          }
+        });
+
+        $("#copyMediaUrl").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText($("#mediaUrl").value);
+            setStatus("#mediaStatus", "URL copied to clipboard.");
+          } catch (error) {
+            $("#mediaUrl").select();
+            setStatus("#mediaStatus", "URL selected. Press Ctrl+C to copy.");
+          }
+        });
+      };
+
+      const restoreSession = async () => {
+        try {
+          const session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+          if (!session || !session.password) return;
+          state.password = session.password;
+          state.apiMode = session.apiMode !== false && location.protocol !== "file:";
+          showDashboard(session.email || ADMIN_EMAIL);
+          await loadAll();
+        } catch (error) {
+          sessionStorage.removeItem(SESSION_KEY);
+        }
+      };
+
+      bindTabs();
+      bindForms();
+      fillSiteForm(DEFAULT_SITE);
+      renderProducts(DEFAULT_PRODUCTS);
+      renderReviews([]);
+      restoreSession();
+    })();
+  </script>
+</body>
+</html>
